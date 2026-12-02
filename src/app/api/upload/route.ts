@@ -11,7 +11,8 @@ const extension = (filename: string) => filename.slice(filename.lastIndexOf('.')
 export async function POST(request: NextRequest) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const limited = await rateLimitResponse(request, `upload:${user?.id ?? request.ip ?? 'unknown'}`);
+  const clientIp = request.headers.get('x-real-ip')?.trim() || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const limited = await rateLimitResponse(request, `upload:${user?.id ?? clientIp}`);
   if (limited) return limited;
   let form: FormData;
   try { form = await request.formData(); } catch { return NextResponse.json({ error: 'Invalid multipart upload.' }, { status: 400 }); }

@@ -9,7 +9,8 @@ const Body = z.object({ prompt: z.string().trim().min(1).max(4000) });
 const ImageResponse = z.object({ choices: z.array(z.object({ message: z.object({ images: z.array(z.object({ image_url: z.object({ url: z.string() }) })).optional(), content: z.unknown().optional() }) })).default([]) });
 export async function POST(request: NextRequest) {
   const supabase = await createClient(); const { data: { user } } = await supabase.auth.getUser();
-  const limited = await rateLimitResponse(request, `image:${user?.id ?? request.ip ?? 'unknown'}`); if (limited) return limited;
+  const clientIp = request.headers.get('x-real-ip')?.trim() || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const limited = await rateLimitResponse(request, `image:${user?.id ?? clientIp}`); if (limited) return limited;
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Provide an image prompt.' }, { status: 400 });
   const key = process.env.OPENROUTER_API_KEY;
