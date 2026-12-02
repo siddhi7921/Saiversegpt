@@ -1,10 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #101114; color: #f3f4f6; font-family: Arial, Helvetica, sans-serif; }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-a { color: inherit; }
+.generated-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.generated-images figure { margin: 0; border: 1px solid #34363c; border-radius: 12px; overflow: hidden; background: #17181d; }
+.generated-images img { display: block; width: 100%; height: auto; }
+.generated-images figcaption { display: flex; justify-content: space-between; padding: .65rem; }
+.generated-images figcaption a, .generated-images figcaption button { display: inline-flex; gap: .4rem; align-items: center; background: transparent; color: inherit; border: 0; }
+.header-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.arena-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: 100%; }
+.arena-card { min-width: 0; padding: 1rem; border: 1px solid #34363c; border-radius: 12px; background: #17181d; white-space: pre-wrap; overflow-wrap: anywhere; }
+.arena-card header { font-weight: 700; margin-bottom: .8rem; }
+.arena-card .primary-button { margin-top: 1rem; }
+@media (max-width: 720px) { .arena-grid { grid-template-columns: 1fr; } }

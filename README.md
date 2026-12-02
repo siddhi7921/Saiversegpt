@@ -5,22 +5,20 @@ Next.js 15, TypeScript, Supabase and OpenRouter multi-model AI workspace.
 ## Run locally
 1. Install Node.js 20+ and run `npm install`.
 2. Copy `.env.example` to `.env.local`; configure Supabase and OpenRouter values.
-3. Apply `supabase/schema.sql`, then migrations in order (`002_v2_upgrades.sql`, `003_chat_sharing.sql`).
-4. Configure Google OAuth and email/password providers in Supabase Auth; set callback URL to `/auth/callback`.
-5. Run `npm run dev`; `npm run typecheck` and `npm run build` are available for validation.
+3. Apply `supabase/schema.sql`, then migrations in order.
+4. Configure Supabase Auth providers; run `npm run dev`. Validate with `npm run typecheck` and `npm run build`.
 
-## Implemented
-- Chat interface, model selection/auto-routing, starter prompts, and guest local history with a three-message trial.
+## Implemented foundation
+- Dark chat workspace, model selector/auto-routing, starter prompts, guest local history and three-message trial.
 - Email/password and Google OAuth entry points.
-- OpenRouter streaming, web search, document extraction, dynamic model catalog, and memory CRUD API.
-- Supabase schema with RLS, daily quota RPC, V2 memory/MCP/transaction schema, and optional Upstash API rate limits.
-- **Batch 1 complete:** signed-in conversation creation, history load, title search, rename, pin/unpin, delete, public read-only sharing and clone-to-account flow; guest history migration after login; first-response title generation; built-in/custom agent selection and creation; code/HTML/Markdown Canvas with sandbox preview, resize, copy and download; every-third-user-turn durable fact extraction and memory prompt injection; unified theme/memory/billing settings and Free/Pro/Credit Pack upgrade UI.
+- OpenRouter streaming, web search, document extraction, dynamic model catalog, memory CRUD API, RLS SQL and optional Upstash API rate limits.
+- **Batch 2:** image and document uploads support PDF/TXT/MD/CSV plus PNG/JPG/JPEG/WEBP (5 MB cap), with Supabase Storage when configured and data URL fallback; chat passes vision image parts to OpenRouter. Image generation API and prompt toggle return inline images with download/regenerate actions. Browser speech recognition inserts dictated text; assistant messages support speak/stop. Compare mode streams two model responses concurrently and lets the user continue with the selected reply.
 
-## Configuration and deployment notes
-- Keep service role, OpenRouter, search, payment, and Redis secrets server-only.
-- Configure Upstash in production. Rate limiting is optional when no credentials are configured and returns an error if configured Redis is unreachable.
-- Configure Supabase auth providers and apply migrations in order. Public sharing policies allow anonymous reads only for conversations explicitly marked public.
-- The Upgrade UI calls `/api/billing/checkout`; payment provider checkout/webhooks remain dependent on the billing implementation and provider credentials.
+## Configuration notes
+- Keep service role, OpenRouter, search, payment, and Redis secrets server-only. Configure Upstash for production rate limits.
+- Optional `SUPABASE_STORAGE_BUCKET` enables persistent image uploads. Without it, images are sent as data URLs; set Storage policies before enabling untrusted uploads.
+- Set `OPENROUTER_IMAGE_MODEL` to an image-capable model available for your OpenRouter account. The default is `google/gemini-2.5-flash-image`; provider availability and image response format can vary.
+- Configure Supabase auth providers and apply migrations in order.
 
 ## Remaining roadmap
-Side-by-side model streaming, voice/TTS, image generation and vision storage, MCP execution/confirmation, automated payment checkout/webhooks, and admin analytics remain to be implemented.
+Full chat CRUD/public sharing, custom agent management, Canvas, production settings/checkout, MCP execution and confirmation, verified payment webhooks, and admin analytics remain to be implemented.
