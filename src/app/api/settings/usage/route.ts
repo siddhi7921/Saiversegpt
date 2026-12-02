@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
+export async function GET() { const supabase = await createClient(); const { data: { user } } = await supabase.auth.getUser(); if (!user) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 }); const { data, error } = await supabase.from('profiles').select('tier,credits,daily_message_count,last_quota_reset').eq('id', user.id).maybeSingle(); if (error) return NextResponse.json({ error: 'Could not load usage.' }, { status: 500 }); return NextResponse.json({ usage: data ?? { tier: 'free', credits: 0, daily_message_count: 0 } }); }
