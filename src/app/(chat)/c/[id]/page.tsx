@@ -1,2 +1,10 @@
 import { redirect } from 'next/navigation';
-export default function ConversationPage({ params }: { params: { id: string } }) { redirect(`/?conversation=${encodeURIComponent(params.id)}`); }
+
+type ConversationPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function ConversationPage({ params }: ConversationPageProps) {
+  const { id } = await params;
+  redirect(`/?conversation=${encodeURIComponent(id)}`);
+}
