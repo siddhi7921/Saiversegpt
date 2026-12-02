@@ -15,7 +15,8 @@ const RequestSchema = z.object({
 });
 export async function POST(request: NextRequest) {
   const supabase = await createClient(); const { data: { user } } = await supabase.auth.getUser();
-  const limited = await rateLimitResponse(request, `chat:${user?.id ?? request.ip ?? 'unknown'}`); if (limited) return limited;
+  const clientIp = request.headers.get('x-real-ip')?.trim() || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const limited = await rateLimitResponse(request, `chat:${user?.id ?? clientIp}`); if (limited) return limited;
   const parsed = RequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Invalid chat request.', details: parsed.error.flatten() }, { status: 400 });
   const input = parsed.data; const apiKey = process.env.OPENROUTER_API_KEY;
